@@ -1,4 +1,4 @@
-🎸 WebGuitar
+🎸 WebGuitar en Equipo
 
 Plataforma web de tutoriales de guitarra diseñada para ofrecer una experiencia fluida y moderna en el aprendizaje musical.
 
