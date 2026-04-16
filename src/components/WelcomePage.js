@@ -1,90 +1,110 @@
-import React from "react";
-import "./WelcomePage.css"; 
-import th from "./img/th.jpg"; // Importa la imagen principal
-import logo from "./img/logo.png"; // Importa el logo
+import React, { useState, useEffect } from "react";
+import "./WelcomePage.css";
+import th from "./img/th.jpg"; // Ruta corregida a la imagen
+import RegisterForm from "./RegisterForm";
 
-const ArvoFont = `
-  @import url('https://fonts.googleapis.com/css2?family=Arvo:wght@400;700&display=swap');
-`;
-
-// Array con los detalles de las academias
-const academies = [
+// Datos de los tutoriales
+const tutoriales = [
   {
     id: 1,
-    title: "Academia Andina",
-    image: require('./img/andina.jpeg'), // Imagen de Academia Andina
+    title: "Tutorial 1",
+    video: "https://mis-videos-tutoriales.s3.amazonaws.com/Numb+LINKIN+PARK.mp4",
+    tags: ["Rock", "Intermedio"],
   },
   {
     id: 2,
-    title: "Academia Cultural",
-    image: require('./img/cultural.jpeg'), // Imagen de Academia Cultural
+    title: "Tutorial 2",
+    video: "https://mis-videos-tutoriales.s3.amazonaws.com/Easy+Blues+Solo).mp4",
+    tags: ["Blues", "Básico"],
+  },
+  {
+    id: 3,
+    title: "Tutorial 3",
+    video: "https://mis-videos-tutoriales.s3.amazonaws.com/Progresión+de+acordes+R&B+jazz.mp4",
+    tags: ["Jazz", "Avanzado"],
   },
 ];
 
 const WelcomePage = () => {
+  const [showRegisterForm, setShowRegisterForm] = useState(false);
+  const [recommendedVideo, setRecommendedVideo] = useState(null);
+
+  useEffect(() => {
+    // Recuperar preferencias del usuario
+    const preferences = JSON.parse(localStorage.getItem("userPreferences"));
+
+    if (preferences) {
+      const { experienceLevel, musicPreferences } = preferences;
+
+      // Buscar un video que coincida con las preferencias
+      const recommended = tutoriales.find((tutorial) =>
+        tutorial.tags.includes(experienceLevel) ||
+        musicPreferences.some((pref) => tutorial.tags.includes(pref))
+      );
+
+      setRecommendedVideo(recommended || null);
+    }
+  }, []);
+
   return (
     <>
-      <style>{ArvoFont}</style>
       <div className="welcome-page">
-        {/* Barra de navegación */}
-        <nav className="navbar">
-          <div className="navbar-logo">
-            <img src={logo} alt="Logo" className="logo" /> {/* Agrega el logo aquí */}
-            SoloGuitar
-          </div>
-          <ul className="navbar-links">
-            <li><a href="#tutoriales">Tutoriales</a></li>
-            <li><a href="#comunidad">Comunidad</a></li>
-            <li><a href="#academias">Academias afiliadas</a></li>
-            <li><a href="#canciones">Canciones</a></li>
-            <li>
-            <button className="navbar-button">Iniciar sesión</button>
-            </li>
-            </ul>
-        </nav>
+        {showRegisterForm ? (
+          <RegisterForm onClose={() => setShowRegisterForm(false)} />
+        ) : (
+          <main className="main-content">
+            <div className="welcome-text">
+              <h1>¡Bienvenido a SoloGuitar!</h1>
+              <p>Explora nuestra plataforma para aprender y mejorar tus habilidades de guitarra.</p>
+            </div>
 
-        {/* Contenido principal de la bienvenida */}
-        <main className="main-content">
-          <div className="welcome-text">
-            <h1>¡Bienvenido a SoloGuitar!</h1>
-            <p>Explora nuestra plataforma para aprender y mejorar tus habilidades de guitarra.</p>
-          </div>
-
-          {/* Imagen publicitaria y texto */}
-          <div className="advertisement">
-            <img src={th} alt="Publicidad" className="advertisement-image" />
-            <div className="advertisement-text">
-              <h2>Aprende a tocar guitarra con el método</h2>
-              <h3>más fácil, simple y efectivo</h3>
-              <p>En poco tiempo estarás tocando tus canciones favoritas con las mejores clases de guitarra online</p>
-              <div className="buttons">
-                <button>Materiales de aprendizaje</button>
-                <button>Registrarse</button>
+            <div className="advertisement">
+              {recommendedVideo ? (
+                <div className="recommended-video-container">
+                  <video
+                    src={recommendedVideo.video}
+                    controls
+                    className="recommended-video"
+                  >
+                    Your browser does not support the video tag.
+                  </video>
+                  <p>{recommendedVideo.title}</p>
+                </div>
+              ) : (
+                <img src={th} alt="Publicidad" className="advertisement-image" />
+              )}
+              <div className="advertisement-text">
+                <h2>Aprende a tocar guitarra con el método</h2>
+                <h3>más fácil, simple y efectivo</h3>
+                <p>En poco tiempo estarás tocando tus canciones favoritas con las mejores clases de guitarra online</p>
               </div>
             </div>
-          </div>
 
-          {/* Título de academias afiliadas */}
-          <h2 className="academies-title">Academias Afiliadas</h2>
-
-          {/* Sección de academias afiliadas */}
-          <div className="academies-container">
-            {academies.map((academy) => (
-              <div key={academy.id} className="academy-card">
-                <img src={academy.image} alt={academy.title} className="academy-image" />
-                <button className="button">Visitar</button> {/* Cambiado a "Visitar" */}
+            {/* Sección de academias afiliadas */}
+            <div className="academies-container">
+              <h2 className="academies-title">Academias Afiliadas</h2>
+              <div className="academy-card">
+                {/* Imagen Academia Andina */}
+                <img
+                  src="/components/img/andina.jpeg" // Ruta correcta para la imagen Andina
+                  alt="Academia Andina"
+                  className="academy-image"
+                />
+                <button className="button">Academia Andina</button>
               </div>
-            ))}
-          </div>
-        </main>
-
-        {/* Pie de página con derechos de autor y políticas */}
+              <div className="academy-card">
+                {/* Imagen Academia Cultural */}
+                <img
+                  src="/components/img/cultural.jpeg" // Ruta correcta para la imagen Cultural
+                  alt="Academia Cultural"
+                  className="academy-image"
+                />
+                <button className="button">Academia Cultural</button>
+              </div>
+            </div>
+          </main>
+        )}
         <footer className="footer">
-          <div className="footer-links">
-            <a href="#terminos">Términos y condiciones</a>
-            <a href="#seguridad">Política de seguridad</a>
-            <a href="#privacidad">Política de privacidad</a>
-          </div>
           <p>Copyright © SoloGuitar 2024 - 2024. Todos los derechos reservados.</p>
         </footer>
       </div>
