@@ -1,3 +1,10 @@
+🎸 WebGuitar
+
+Plataforma web de tutoriales de guitarra diseñada para ofrecer una experiencia fluida y moderna en el aprendizaje musical.
+
+WebGuitar permite a los usuarios acceder a contenido educativo en video sin demoras, gracias a la integración con tecnologías escalables como MongoDB y Amazon S3 ☁️.
+
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
